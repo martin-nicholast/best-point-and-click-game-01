@@ -466,7 +466,8 @@ export function htmlFacts(html: string): HtmlFacts {
       continue;
     }
     const rest = html.slice(at + 1, at + 8).toLowerCase();
-    if (rest.startsWith('script') && !/[A-Za-z0-9]/.test(html[at + 7] ?? '')) {      const end = tagEnd(html, at + 7);
+    if (rest.startsWith('script') && !/[A-Za-z0-9]/.test(html[at + 7] ?? '')) {
+      const end = tagEnd(html, at + 7);
       if (end < 0) break;
       const attrs = attributesOf(html.slice(at + 7, end));
       const type = (attrs.get('type') ?? '').trim().toLowerCase();
