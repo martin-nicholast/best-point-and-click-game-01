@@ -262,6 +262,7 @@ export function createRenderer(canvas) {
   }
 
   function paintCounter(state) {
+    ctx.save();
     // Counter body and top.
     ctx.fillStyle = '#6b4226';
     ctx.fillRect(0, 470, 740, 90);
@@ -599,7 +600,6 @@ export function createRenderer(canvas) {
       ctx.fillStyle = sg;
       ctx.fillRect(888, 410, 160, 160);
     }
-
     // Back door to the kitchen, centre, warm light spilling through.
     ctx.fillStyle = '#4a2c1a';
     rr(ctx, 560, 150, 170, 370, 12);
